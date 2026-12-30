@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deck Run</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0 auto;max-width:420px;padding:16px;background:#071a33;color:#eaf4ff;font:16px system-ui,sans-serif;text-align:center}
+h1{color:#4db2ff;margin:8px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:14px;background:#1668c7;color:#fff;cursor:pointer}
+button:disabled{opacity:.4}
+.dato{font-size:4rem;font-weight:800;line-height:1}
+.fila{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;margin:20px 0}
+.ancho{width:100%;margin:6px 0}
+input{font:inherit;box-sizing:border-box;width:100%;padding:12px;margin:4px 0;border-radius:10px;border:1px solid #1668c7}
+li{text-align:left;margin:6px 0}
+#parar{background:#d92d3a;font-size:1.6rem;padding:22px}
+</style></head><body>
+<h1>Deck Run</h1>
+<p id="estado" role="status">Sin conectar</p>
+<button id="conectar" class="ancho">Conectar caminadora</button>
+<div class="fila"><button data-v="-0.5">−</button><div><div class="dato" id="vel">0.0</div>km/h (meta <span id="metaV">1.0</span>)</div><button data-v="0.5">+</button></div>
+<div class="fila"><button data-i="-1">−</button><div><div class="dato" id="inc">0</div>% (meta <span id="metaI">0</span>)</div><button data-i="1">+</button></div>
+<label><input type="checkbox" id="llave"> Tengo puesta la llave de seguridad</label>
+<button id="iniciar" class="ancho" disabled>Iniciar</button>
+<button id="parar" class="ancho" disabled>DETENER</button>
+<hr>
+<div id="acceso">
+<input id="correo" type="email" placeholder="Correo" aria-label="Correo" autocomplete="email">
+<input id="clave" type="password" placeholder="Contraseña" aria-label="Contraseña">
+<button id="entrar">Entrar</button> <button id="crear">Crear cuenta</button>
+</div>
+<div id="privado" hidden><h2>Historial</h2><ul id="lista"></ul>
+<button id="reintentar">Reintentar guardado</button> <button id="salir">Cerrar sesión</button></div>
+<p id="avisoCuenta" role="status"></p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="comandos.js"></script>
+<script src="app.js"></script>
+<script src="cuenta.js"></script>
+</body></html>
